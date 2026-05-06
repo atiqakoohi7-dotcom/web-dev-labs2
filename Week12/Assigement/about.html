@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About GameVerse</title>
+
+  
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+
+  <style>
+
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  
+  :root {
+    --bg: #08132b;
+    --sidebar: #0b1733;
+    --card: #1a2742;
+
+    --blue: #5ea2ff;
+    --purple: #a98cf5;
+    --green: #35d39a;
+    --yellow: #ffd43b;
+    --red: #ff5f5f;
+
+    --dark: #ffffff;
+    --light: #c7d2e3;
+    --white: #ffffff;
+
+    --border: rgba(255,255,255,0.08);
+
+    --heading: 'Bebas Neue', sans-serif;
+    --body: 'Nunito', sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: var(--body);
+    display: flex;
+  }
+
+  
+  .sidebar {
+    width: 220px;
+    min-height: 100vh;
+    background: var(--sidebar);
+    padding: 2rem 1.5rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: var(--heading);
+    font-size: 2.8rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 3rem;
+  }
+
+  
+
+  .side-links { list-style: none; }
+  .side-links li { margin: 1rem 0; }
+  .side-links a {
+    text-decoration: none;
+    color: var(--light);
+    font-size: 1rem;
+    font-weight: 700;
+    transition: 0.25s;
+    display: block;
+    padding: 1rem 1.2rem;
+    border-radius: 16px;
+  }
+
+  .side-links a:hover,
+  .side-links a.active {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    color: white;
+  }
+
+  
+  .main-content {
+    margin-left: 220px;
+    width: 100%;
+    padding: 2.5rem;
+  }
+
+  .page-title {
+    font-family: var(--heading);
+    font-size: 4rem;
+    letter-spacing: 3px;
+    color: white;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-title span { color: var(--blue); }
+
+  
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+
+  .info-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  }
+
+  .info-card h2 {
+    font-family: var(--heading);
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--blue);
+    margin-bottom: 1rem;
+  }
+
+  .info-card p {
+    color: var(--light);
+    line-height: 1.8;
+    font-size: 0.95rem;
+  }
+
+ 
+  .table-section,
+  .fact-section,
+  .faq-section,
+  .comments-section {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 2rem;
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  }
+
+  .table-section h2,
+  .fact-section h2,
+  .faq-section h2,
+  .comments-section h2 {
+    font-family: var(--heading);
+    font-size: 2.2rem;
+    letter-spacing: 2px;
+    color: white;
+    margin-bottom: 1rem;
+  }
+
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th {
+    background: #223252;
+    padding: 0.9rem 1rem;
+    text-align: left;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--blue);
+  }
+
+  td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    color: var(--light);
+  }
+
+  tr:hover td { background: rgba(255,255,255,0.03); }
+
+  .type-badge {
+    font-size: 0.68rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  
+  
+  .fact-section { text-align: center; }
+
+  .fact-section p {
+    color: var(--light);
+    margin-bottom: 1.2rem;
+  }
+
+  .fact-btn,
+  .submit-btn {
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    color: white;
+    font-family: var(--body);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+
+  .fact-btn:hover,
+  .submit-btn:hover { transform: translateY(-2px); }
+
+  
+  #fact-box {
+    display: none;
+    margin-top: 1.5rem;
+    background: #101d38;
+    border-left: 4px solid var(--blue);
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    text-align: left;
+  }
+
+  #fact-text {
+    color: var(--light);
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+
+  
+  .faq-item { border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-family: var(--body);
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .faq-question:hover { color: var(--blue); }
+
+  .faq-icon {
+    font-size: 1.2rem;
+    color: var(--blue);
+    transition: transform 0.3s;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+
+  .faq-item.open .faq-answer { max-height: 200px; }
+
+  .faq-answer p {
+    padding-bottom: 1rem;
+    color: var(--light);
+    line-height: 1.7;
+    font-size: 0.92rem;
+  }
+
+  
+  .comment-form {
+    background: #101d38;
+    padding: 1.5rem;
+    border-radius: 18px;
+    margin-bottom: 2rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+
+  .form-group label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--light);
+    font-weight: 700;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    background: #1a2742;
+    color: white;
+    font-family: var(--body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--blue); }
+
+  .form-group textarea { resize: vertical; }
+
+  .form-error {
+    color: var(--red);
+    font-size: 0.82rem;
+    margin-top: 0.5rem;
+    min-height: 1.2em;
+  }
+
+  
+  .comments-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .comment-card {
+    background: #101d38;
+    border-radius: 16px;
+    padding: 1.2rem;
+    border-left: 4px solid var(--blue);
+    animation: slideIn 0.4s ease;
+  }
+
+  
+  .comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .comment-name  { font-weight: 700; color: white; }
+  .comment-game  { font-size: 0.8rem; color: var(--blue); font-weight: 700; }
+  .comment-date  { font-size: 0.75rem; color: #9db0d1; }
+  .comment-stars { color: var(--yellow); font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .comment-msg   { color: var(--light); line-height: 1.7; font-size: 0.92rem; }
+  .no-comments   { text-align: center; color: var(--light); padding: 2rem; font-style: italic; }
+
+  
+  @media (max-width: 768px) {
+    body { flex-direction: column; }
+    .sidebar { position: relative; width: 100%; min-height: auto; }
+    .main-content { margin-left: 0; padding: 1.5rem; }
+    .side-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .page-title { font-size: 3rem; }
+  }
+
+  </style>
+</head>
+
+<body>
+
+  
+  <div class="sidebar">
+    <a href="index.html" class="logo">Game Verse</a>
+    <ul class="side-links">
+      <li><a href="index.html"> Home</a></li>
+      <li><a href="games.html"> Games</a></li>
+      <li><a href="about.html" class="active"> About</a></li>
+    </ul>
+  </div>
+
+  
+  <div class="main-content">
+
+    <h1 class="page-title">About GameVerse</h1>
+
+    
+    <div class="info-grid">
+      <div class="info-card">
+        <h2> The Website</h2>
+        <p>
+          GameVerse is a website built for people who enjoy playing game at any time they want,
+          and they also can find pepole with tyhe same intrest and hobbie as them.
+          The can share a enjoyble time with friends and family or they can make new friends
+
+        </p>
+      </div>
+      <div class="info-card">
+        <h2> The Dataset</h2>
+        <p>
+          The dataset contains 8 popular video games, each described with 7 properties:
+          title, genre, year, rating, average hours, description and poster colour.
+          
+        </p>
+      </div>
+    </div>
+
+   
+    <div class="table-section">
+      <h2> Dataset Properties</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th>Type</th>
+            <th>Example</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>title</td>      <td><span class="type-badge type-text">Text</span></td>   <td>GTA V</td>         <td>The name of the game</td></tr>
+          <tr><td>genre</td>      <td><span class="type-badge type-text">Text</span></td>   <td>Open World</td>    <td>What kind of game it is </td></tr>
+          <tr><td>year</td>       <td><span class="type-badge type-number">Number</span></td><td>2013</td>         <td>the year the game was released</td></tr>
+          <tr><td>rating</td>     <td><span class="type-badge type-number">Number</span></td><td>9.7</td>          <td>Score out of 10</td></tr>
+          <tr><td>hours</td>      <td><span class="type-badge type-number">Number</span></td><td>31</td>           <td>Average time poeple spend in the game</td></tr>
+          <tr><td>description</td><td><span class="type-badge type-text">Text</span></td>   <td>"Explore the city and get to finish different missions"</td> <td>Information about the game</td></tr>
+              
+        </tbody>
+      </table>
+    </div>
+
+  
+    <div class="fact-section">
+      <h2>Random Gaming Fact</h2>
+      <p>Click the button to reveal a random fact about gaming.</p>
+      <button class="fact-btn" onclick="showFact()">Show a Fact</button>
+      <div id="fact-box">
+        <p id="fact-text"></p>
+      </div>
+    </div>
+
+  
+    <div class="faq-section">
+      <h2> FAQ</h2>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I find a game I might like? 
+          
+        </button>
+        <div class="faq-answer">
+          <p>Open the Games page and use the srech bar weher it says "Search by Genre" dropdown. Pick a genre like Open World, RPG or Shooter and the page will show the game u watnted.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I search for a specific game? 
+        
+        </button>
+        <div class="faq-answer">
+          <p>On the Games page there is a "Search by Title box" at the top. Just start typing the name of the game and the results will be the game that u wanted</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How do I find the highest rated games? 
+          
+        </button>
+        <div class="faq-answer">
+          <p>On the Games page click the Rating  button to sort all games from highest to lowest rating. You can also click Rating 1 to see the lowest rated games first. This makes it easy to find the best games easily</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Can I leave a comment about a game? 
+          
+        </button>
+        <div class="faq-answer">
+          <p>Yes you can  jsut scroll down on this page to the Leave a Comment section. Enter your name, pick your favourite game, write your comment.</p>
+        </div>
+      </div>
+
+    </div>
+
+    
+    <div class="comments-section">
+      <h2> Leave a Comment</h2>
+
+      <div class="comment-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name </label>
+            <input type="text" id="c-name" placeholder="Write your name" maxlength="40" />
+          </div>
+          <div class="form-group">
+            <label>Favourite Game</label>
+            <select id="c-game">
+              <option value="">Pick the name of the game </option>
+              <option>GTA V</option>
+              <option>Minecraft</option>
+              <option>Fortnite</option>
+              <option>FIFA 24</option>
+              <option>Elden Ring</option>
+              <option>Valorant</option>
+              <option>Red Dead Redemption 2</option>
+              <option>Zelda: Tears of the Kingdom</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label>Your Comment </label>
+          <textarea id="c-message" rows="3" placeholder="Write your comment..." maxlength="300"></textarea>
+        </div>
+        <div class="form-group" style="max-width: 200px; margin-bottom: 0.5rem;">
+          <label> Rating</label>
+          <select id="c-rating">
+            <option value="5">★★★★★ — 5 Stars</option>
+            <option value="4">★★★★☆ — 4 Stars</option>
+            <option value="3">★★★☆☆ — 3 Stars</option>
+            <option value="2">★★☆☆☆ — 2 Stars</option>
+            <option value="1">★☆☆☆☆ — 1 Star</option>
+          </select>
+        </div>
+        <div class="form-error" id="form-error"></div>
+        <button class="submit-btn" onclick="submitComment()">Post Comment </button>
+      </div>
+
+      
+      <div id="comments-list"></div>
+    </div>
+
+  </div>
+
+
+  
+  <script id="comments-template" type="text/x-handlebars-template">
+    {{#if comments.length}}
+    <div class="comments-list">
+      {{#each comments}}
+      <div class="comment-card">
+        <div class="comment-header">
+          <span class="comment-name">{{name}}</span>
+          {{#if game}}<span class="comment-game"> {{game}}</span>{{/if}}
+          <span class="comment-date">{{date}}</span>
+        </div>
+        <div class="comment-stars">{{stars}}</div>
+        <p class="comment-msg">{{message}}</p>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="no-comments">No comments yet</p>
+    {{/if}}
+  </script>
+
+
+  
+  <script>
+
+
+    
+    const facts = [
+      "Minecraft is the best-selling video game of all time with over 238 million copies sold.",
+      "GTA V made over $1 billion in just its first three days of release.",
+      "The PlayStation 2 is the best-selling console ever with over 155 million units sold.",
+      "Fortnite once hosted a live concert inside the game watched by 12 million players.",
+      "Red Dead Redemption 2 took over 8 years and 2,000 people to develop.",
+      "Zelda: Tears of the Kingdom sold 10 million copies in its first 3 days."
+    ];
+
+    const showFact = () => {
+      
+      const randomIndex = Math.floor(Math.random() * facts.length);
+
+      
+      document.getElementById("fact-text").textContent = facts[randomIndex];
+
+     
+      document.getElementById("fact-box").style.display = "block";
+    }
+
+
+    
+    const toggleFaq = (btn) => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains("open");
+
+      
+      document.querySelectorAll(".faq-item").forEach(i => {
+        i.classList.remove("open");
+      });
+
+      
+      if (!isOpen) {
+        item.classList.add("open");
+      }
+    }
+
+
+   
+
+    const getComments = () => {
+      return JSON.parse(localStorage.getItem("gameverse_comments") || "[]");
+    }
+
+    const saveComments = (list) => {
+      localStorage.setItem("gameverse_comments", JSON.stringify(list));
+    }
+
+    let commentTemplate = Handlebars.compile(
+      document.querySelector("#comments-template").innerHTML
+    );
+
+    
+    const renderComments = () => {
+      const comments = getComments(); 
+     
+      const commentsWithStars = comments.map(c => {
+        const r = parseInt(c.rating);
+        c.stars = "★".repeat(r) + "☆".repeat(5 - r);
+        return c;
+      });
+
+      
+      document.getElementById("comments-list").innerHTML =
+        commentTemplate({ comments: commentsWithStars });
+    }
+
+   
+    const submitComment = () => {
+      const name    = document.getElementById("c-name").value.trim();
+      const message = document.getElementById("c-message").value.trim();
+      const game    = document.getElementById("c-game").value;
+      const rating  = document.getElementById("c-rating").value;
+      const errEl   = document.getElementById("form-error");
+
+      
+      if (!name)    { errEl.textContent = "Please enter your name.";  return; }
+      if (!message) { errEl.textContent = "Please write a comment.";  return; }
+      errEl.textContent = "";
+
+      
+      const newComment = {
+        name:    name,
+        message: message,
+        game:    game,
+        rating:  rating,
+        date:    new Date().toLocaleDateString("en-IE", {
+                   day: "numeric", month: "short", year: "numeric"
+                 })
+      };
+
+     
+      const comments = getComments();
+      comments.unshift(newComment);
+      saveComments(comments);
+      renderComments();
+
+     
+      document.getElementById("c-name").value    = "";
+      document.getElementById("c-message").value = "";
+      document.getElementById("c-game").value    = "";
+      document.getElementById("c-rating").value  = "5";
+    }
+
+
+    
+    renderComments();
+
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+

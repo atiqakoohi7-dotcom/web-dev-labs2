@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Games GameVerse</title>
+
+ 
+
+ 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    
+    :root {
+      --bg:      #0f172a;
+      --sidebar: #111827;
+      --card:    #1e293b;
+      --blue:    #60a5fa;
+      --purple:  #a78bfa;
+      --yellow:  #facc15;
+      --red:     #f87171;
+      --dark:    #f8fafc;
+      --light:   #cbd5e1;
+      --white:   #ffffff;
+      --heading: 'Bebas Neue', sans-serif;
+      --body:    'Nunito', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      font-family: var(--body);
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    
+    .sidebar {
+      width: 220px;
+      min-height: 100vh;
+      background: var(--sidebar);
+      padding: 2rem 1.5rem;
+      position: fixed;
+      left: 0;
+      top: 0;
+      border-right: 2px solid rgba(255,255,255,0.05);
+    }
+
+    .logo {
+      font-family: var(--heading);
+      font-size: 2.3rem;
+      letter-spacing: 2px;
+      color: var(--dark);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 2.5rem;
+    }
+
+   
+
+    .side-links { list-style: none; }
+    .side-links li { margin: 1.2rem 0; }
+    .side-links a {
+      text-decoration: none;
+      color: var(--light);
+      font-size: 1rem;
+      font-weight: 700;
+      display: block;
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+    .side-links a:hover,
+    .side-links a.active {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: white;
+      transform: translateX(5px);
+    }
+
+    
+    .main-content {
+      margin-left: 220px;
+      width: calc(100% - 220px);
+      padding: 2.5rem;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-family: var(--heading);
+      font-size: 4rem;
+      letter-spacing: 3px;
+      margin-bottom: 0.5rem;
+    }
+
+
+    .page-text {
+      color: var(--light);
+      margin-bottom: 2rem;
+      font-size: 1.1rem;
+    }
+
+    
+    .swiper-section { margin-bottom: 2.5rem; }
+
+    .swiper-section h2 {
+      font-family: var(--heading);
+      font-size: 2rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+
+
+    .swiper {
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .swiper-slide {
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--heading);
+      font-size: 2rem;
+      letter-spacing: 3px;
+      color: white;
+      border-radius: 18px;
+    }
+
+    .slide1 { background: linear-gradient(135deg ,#818cf8,  #6366f1); }
+    .slide2 { background: linear-gradient(135deg, #818cf8,  #6366f1); }
+    .slide3 { background: linear-gradient(135deg, #818cf8,  #6366f1); }
+    .slide4 { background: linear-gradient(135deg, #818cf8,  #6366f1); }
+    .slide5 { background: linear-gradient(135deg, #818cf8,  #6366f1); }
+
+    .swiper-button-next,
+    .swiper-button-prev { color: white; }
+
+    .swiper-pagination-bullet-active { background: white; }
+
+   
+    .stats-bar {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1rem 1.5rem;
+      min-width: 150px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    
+
+    
+    form {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      align-items: flex-end;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-row label {
+      color: var(--light);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    form input,
+    form select {
+      padding: 0.8rem 1rem;
+      border: none;
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--dark);
+      font-family: var(--body);
+      outline: none;
+      min-width: 180px;
+    }
+
+    form button {
+      padding: 0.8rem 1.4rem;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+
+
+    .reset-btn {
+      background: linear-gradient(90deg, var(--red), #ef4444) !important;
+    }
+
+   
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+   
+    .game-card {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--blue);
+    }
+
+ 
+    .game-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+   
+    .text {
+      padding: 1.3rem;
+    }
+
+    .text h3 {
+      margin-bottom: 0.6rem;
+      color: var(--dark);
+      font-size: 1.2rem;
+    }
+
+    .text p {
+      color: var(--light);
+      line-height: 1.6;
+      margin-bottom: 0.5rem;
+      font-size: 0.92rem;
+    }
+
+    .text p:nth-of-type(1) {
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .text p:nth-of-type(2) {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    
+    .delete-btn {
+      margin-top: 0.8rem;
+      padding: 0.6rem 1rem;
+      border: none;
+      border-radius: 8px;
+      background: rgba(248,113,113,0.2);
+      color: #fca5a5;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+      background: var(--red);
+      color: white;
+    }
+
+    
+    footer {
+      margin-top: 3rem;
+      padding: 1.5rem;
+      background: var(--sidebar);
+      border-radius: 16px;
+      color: var(--light);
+    }
+
+    footer a { color: var(--blue); text-decoration: none; }
+
+    
+    @media (max-width: 768px) {
+      body { flex-direction: column; }
+      .sidebar { position: relative; width: 100%; min-height: auto; }
+      .main-content { margin-left: 0; width: 100%; padding: 1.5rem; }
+      .side-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      h1 { font-size: 3rem; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+ 
+  <div class="sidebar">
+    <a href="index.html" class="logo"> Game Verse </a>
+    <ul class="side-links">
+      <li><a href="index.html"> Home</a></li>
+      <li><a href="games.html" class="active"> Games</a></li>
+      <li><a href="about.html"> About</a></li>
+    </ul>
+  </div>
+
+  
+  <div class="main-content">
+
+    <h1> Game Collection </h1>
+    <p class="page-text">A collection of popular games.</p>
+
+    
+    <div class="swiper-section">
+      <h2> Top Picks</h2>
+      <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide slide1">GTA V</div>
+          <div class="swiper-slide slide2">Minecraft</div>
+          <div class="swiper-slide slide3">Fortnite</div>
+          <div class="swiper-slide slide4">Elden Ring</div>
+          <div class="swiper-slide slide5">Zelda</div>
+        </div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+
+   
+    <div class="stats-bar">
+      <div class="stat-box">
+        <div class="val" id="stat-total">-</div>
+        <div class="lbl">Total Games</div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="stat-avg">-</div>
+        <div class="lbl">Avg Rating </div>
+      </div>
+      <div class="stat-box">
+        <div class="val" id="stat-best">-</div>
+        <div class="lbl">Top Rated</div>
+      </div>
+    </div>
+
+    
+  
+    <form onsubmit="return false;">
+
+      <div class="form-row">
+        <label>Search by Title</label>
+        <input type="text" id="searchInput" placeholder="Search game...">
+      </div>
+
+      <div class="form-row">
+        <label> Search by Genre</label>
+        <select id="genreFilter">
+          <option value="all">All Genres</option>
+          <option value="Open World">Open World</option>
+          <option value="Sandbox">Sandbox</option>
+          <option value="Battle Royale">Battle Royale</option>
+          <option value="Sports">Sports</option>
+          <option value="RPG">RPG</option>
+          <option value="Shooter">Shooter</option>
+          <option value="Adventure">Adventure</option>
+        </select>
+      </div>
+
+      <button type="button" onclick="sortGames('asc')">Rating 1 </button>
+      <button type="button" onclick="sortGames('desc')">Rating 2 </button>
+      <button type="button" class="reset-btn" onclick="resetGames()">Reset</button>
+
+    </form>
+
+   
+    <div id="cards" class="cards-grid"></div>
+
+    <footer>
+      <p>GameVerse  Find your favourite game | <a href="about.html">About</a></p>
+    </footer>
+
+  </div>
+
+
+  
+  <script id="games-template" type="text/x-handlebars-template">
+    {{#each this}}
+    <div class="game-card">
+
+      
+      <img src="{{image}}" alt="{{title}}" />
+
+      
+      <div class="text">
+        <h3>{{title}}</h3>
+        <p><b>{{genre}}</b> | Released: {{year}} | {{hours}} hrs</p>
+        <p> {{rating}} / 10</p>
+        <p>{{description}}</p>
+        <button class="delete-btn" onclick="deleteGame('{{title}}')"> Delete</button>
+      </div>
+
+    </div>
+    {{/each}}
+  </script>
+
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+
+    
+    let games = [
+      {
+        title: "GTA V",
+        genre: "Open World",
+        year: 2013,
+        rating: 9.7,
+        hours: 31,
+        description: "Explore the massive open world of Los Santos.",
+        image: "Images/GTAV.jpeg",
+        poster: "poster1"
+      },
+      {
+        title: "Minecraft",
+        genre: "Sandbox",
+        year: 2011,
+        rating: 9.5,
+        hours: 100,
+        description: "Build and survive in this limitless sandbox world.",
+        image: "Images/Minecraft.jpeg",
+        poster: "poster2"
+      },
+      {
+        title: "Fortnite",
+        genre: "Battle Royale",
+        year: 2017,
+        rating: 8.9,
+        hours: 40,
+        description: "Fast-paced battle royale against players worldwide.",
+        image: "Images/Fortnite.jpeg",
+        poster: "poster3"
+      },
+      {
+        title: "FIFA 24",
+        genre: "Sports",
+        year: 2023,
+        rating: 8.7,
+        hours: 60,
+        description: "Play with the world's best football teams.",
+        image: "Images/FC24.jpeg",
+        poster: "poster4"
+      },
+      {
+        title: "Elden Ring",
+        genre: "RPG",
+        year: 2022,
+        rating: 9.6,
+        hours: 80,
+        description: "Dark fantasy RPG with epic battles.",
+        image: "Images/Eldern Ring.jpeg",
+        poster: "poster5"
+      },
+      {
+        title: "Valorant",
+        genre: "Shooter",
+        year: 2020,
+        rating: 8.8,
+        hours: 200,
+        description: "Team-based tactical shooter.",
+        image: "Images/Valorant.jpeg",
+        poster: "poster6"
+      },
+      {
+        title: "Red Dead Redemption 2",
+        genre: "Open World",
+        year: 2018,
+        rating: 9.8,
+        hours: 60,
+        description: "Epic western adventure.",
+        image: "Images/Red Death Reddmption.jpeg",
+        poster: "poster7"
+      },
+      {
+        title: "Zelda: Tears of the Kingdom",
+        genre: "Adventure",
+        year: 2023,
+        rating: 9.9,
+        hours: 50,
+        description: "Explore the skies of Hyrule.",
+        image: "Images/Zelda TOT.jpeg",
+        poster: "poster8"
+      }
+    ];
+
+
+    
+    const swiper = new Swiper(".mySwiper", {
+      loop: true,
+      pagination: { el: ".swiper-pagination", clickable: true },
+      navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+      
+    });
+
+
+    
+    let template = Handlebars.compile(
+      document.querySelector("#games-template").innerHTML
+    );
+
+
+    
+    const renderTemplate = (data, targetSelector) => {
+      const output = template(data);
+      document.querySelector(targetSelector).innerHTML = output;
+    }
+
+
+    const showStats = () => {
+
+      document.getElementById("stat-total").textContent = games.length;
+
+      let total = 0;
+      games.forEach(g => { total += g.rating; });
+      let avg = (total / games.length).toFixed(1);
+      document.getElementById("stat-avg").textContent = "★ " + avg;
+
+      let best = games[0];
+      games.forEach(g => {
+        if (g.rating > best.rating) { best = g; }
+      });
+      document.getElementById("stat-best").textContent = best.title;
+    }
+
+
+    
+    document.getElementById("searchInput").addEventListener("input", function() {
+      let value = this.value.toLowerCase();
+      let filtered = games.filter(game =>
+        game.title.toLowerCase().includes(value)
+      );
+      renderTemplate(filtered, "#cards");
+    });
+
+
+   
+    document.getElementById("genreFilter").addEventListener("change", function() {
+      const selected = this.value;
+
+      if (selected === "all") {
+        renderTemplate(games, "#cards");
+      } else {
+        let filtered = games.filter(game => game.genre === selected);
+        renderTemplate(filtered, "#cards");
+      }
+
+      localStorage.setItem("lastGenre", selected);
+    });
+
+
+    // SORT 
+    const sortGames = (direction) => {
+      let sorted = [...games].sort((a, b) => {
+        if (direction === "asc") {
+          return a.rating - b.rating;
+        } else {
+          return b.rating - a.rating;
+        }
+      });
+      renderTemplate(sorted, "#cards");
+    }
+
+
+   
+    const deleteGame = (title) => {
+      games = games.filter(game => game.title !== title);
+      renderTemplate(games, "#cards");
+      showStats();
+    }
+
+
+    
+    const resetGames = () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("genreFilter").value = "all";
+      renderTemplate(games, "#cards");
+    }
+
+
+
+    const savedGenre = localStorage.getItem("lastGenre");
+    if (savedGenre) {
+      document.getElementById("genreFilter").value = savedGenre;
+    }
+
+
+     
+    renderTemplate(games, "#cards");
+    showStats();
+
+  </script>
+
+</body>
+</html>
