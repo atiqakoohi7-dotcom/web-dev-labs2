@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About GameVerse</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f4f4;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+
+   
+    nav {
+      text-align: center;
+      background-color: #ffe6f2;
+      padding: 10px 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px black;
+      margin-bottom: 20px;
+    }
+
+    nav ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav li {
+      display: inline-block;
+      margin: 0 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      background-color: #ffffff;
+      color: #555;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #ffd6e7;
+      color: #a44b7a;
+    }
+
+   
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    
+    .info-grid {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      justify-content: center;
+    }
+
+    .info-card {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .info-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: #333;
+    }
+
+    .info-card p {
+      color: #555;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #00aacc;
+      color: white;
+      padding: 0.7rem 1rem;
+      text-align: left;
+    }
+
+    td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid lightgray;
+      color: #555;
+    }
+
+    tr:hover td { background: #f9f9f9; }
+
+   
+    .fact-section {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .fact-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: #333;
+    }
+
+    .fact-section > p {
+      color: #555;
+      margin-bottom: 1rem;
+    }
+
+    #fact-text {
+      color: #333;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .faq-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .faq-item { border-bottom: 1px solid lightgray; }
+
+    .faq-question {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #333;
+      font-family: Arial, sans-serif;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    .faq-question:hover { color: #00aacc; }
+
+    .faq-icon {
+      font-size: 1.2rem;
+      color: #00aacc;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .faq-item.open .faq-answer { max-height: 200px; }
+
+    .faq-answer p {
+      padding-bottom: 1rem;
+      color: #555;
+      line-height: 1.7;
+      font-size: 0.9rem;
+    }
+
+    
+    button {
+      padding: 0.5rem 1.2rem;
+      background: #00aacc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+
+    button:hover { background: #0088aa; }
+
+    .comments-section {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .comments-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 0.8rem;
+    }
+    .form-group textarea { resize: vertical; }
+
+    .form-error { color: red; font-size: 0.82rem; margin-bottom: 0.5rem; }
+
+
+  </style>
+</head>
+
+<body>
+
+
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <h1>About GameVerse</h1>
+  <h2>The Website</h2>
+      <p>
+        GameVerse is a website built for people who enjoy playing games at any time they want,
+        and they can also find people with the same interest and hobbies as them.
+        They can share an enjoyable time with friends and family or they can make new friends.
+      </p>
+      <br>
+     <h2>The Dataset</h2>
+      <p>
+        The dataset contains 8 popular video games, each described with 7 properties:
+        title, genre, year, rating, average hours, description and image.
+      </p>
+    </div>
+  </div>
+ <br>
+
+  
+  <div class="table-section">
+    <h2>Dataset Properties</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Type</th>
+          <th>Example</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>title</td>      <td>Text</td>   <td>GTA V</td>        <td>The name of the game</td></tr>
+        <tr><td>genre</td>      <td>Text</td>   <td>Open World</td>   <td>What kind of game it is</td></tr>
+        <tr><td>year</td>       <td>Number</td> <td>2013</td>         <td>The year the game was released</td></tr>
+        <tr><td>rating</td>     <td>Number</td> <td>9.7</td>          <td>Score out of 10</td></tr>
+        <tr><td>hours</td>      <td>Number</td> <td>31</td>           <td>Average time people spend in the game</td></tr>
+        <tr><td>description</td><td>Text</td>   <td>"Explore the city and finish missions"</td><td>Information about the game</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <div class="fact-section">
+    <h2>Random Gaming Fact</h2>
+    <p>Click the button to reveal a random fact about gaming.</p>
+    <button onclick="showFact()">Show a Fact</button>
+    <div id="fact-box">
+      <p id="fact-text"></p>
+    </div>
+  </div>
+
+ 
+  <div class="faq-section">
+    <h2>FAQ</h2>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I find a game I might like?
+        
+      </button>
+      <div class="faq-answer">
+        <p>Open the Games page and use the search bar where it . Type a genre like Open World, RPG or Shooter and press Search. The page will show only the games that match.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I search for a specific game?
+        
+      </button>
+      <div class="faq-answer">
+        <p>On the Games page there is a Search by Title box at the top. Type the name of the game and press Search. It will show only the game you are looking for.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        How do I find the highest rated games?
+       
+      </button>
+      <div class="faq-answer">
+        <p>On the Games page click the Rating down button to sort games from highest to lowest rating. Click Rating up to see the lowest rated games first.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Can I leave a comment about a game?
+       
+      </button>
+      <div class="faq-answer">
+        <p>Yes! Scroll down to the Leave a Comment section. Enter your name, pick your favourite game and write your comment. It will appear straight away.</p>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div class="comments-section">
+    <h2>Leave a Comment</h2>
+
+    <div class="comment-form">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="c-name" placeholder="Write your name" maxlength="40" />
+      </div>
+      <div class="form-group">
+        <label>Favourite Game</label>
+        <select id="c-game">
+          <option value="">Pick the name of the game</option>
+          <option>GTA V</option>
+          <option>Minecraft</option>
+          <option>Fortnite</option>
+          <option>FIFA 24</option>
+          <option>Elden Ring</option>
+          <option>Valorant</option>
+          <option>Red Dead Redemption 2</option>
+          <option>Zelda: Tears of the Kingdom</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your Comment</label>
+        <textarea id="c-message" rows="3" placeholder="Write your comment..." maxlength="300"></textarea>
+      </div>
+      <div class="form-group" style="max-width: 200px;">
+        <label>Rating</label>
+        <select id="c-rating">
+          <option value="5">★★★★★ — 5 Stars</option>
+          <option value="4">★★★★☆ — 4 Stars</option>
+          <option value="3">★★★☆☆ — 3 Stars</option>
+          <option value="2">★★☆☆☆ — 2 Stars</option>
+          <option value="1">★☆☆☆☆ — 1 Star</option>
+        </select>
+      </div>
+      <div class="form-error" id="form-error"></div>
+      <button onclick="submitComment()">Post Comment</button>
+    </div>
+    <div id="comments-list"></div>
+  </div>
+  <script id="comments-template" type="text/x-handlebars-template">
+    {{#if comments.length}}
+    <div class="comments-list">
+      {{#each comments}}
+      <div class="comment-card">
+        <div class="comment-header">
+          <span class="comment-name">{{name}}</span>
+          {{#if game}}<span class="comment-game"> {{game}}</span>{{/if}}
+          <span class="comment-date">{{date}}</span>
+        </div>
+        <div class="comment-stars">{{stars}}</div>
+        <p class="comment-msg">{{message}}</p>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <p class="no-comments">No comments yet</p>
+    {{/if}}
+  </script>
+
+
+  <script>
+
+   
+    const facts = [
+      "Minecraft is the best-selling video game of all time with over 238 million copies sold.",
+      "GTA V made over $1 billion in just its first three days of release.",
+      "The PlayStation 2 is the best-selling console ever with over 155 million units sold.",
+      "Fortnite once hosted a live concert inside the game watched by 12 million players.",
+      "Red Dead Redemption 2 took over 8 years and 2,000 people to develop.",
+      "Zelda: Tears of the Kingdom sold 10 million copies in its first 3 days."
+    ];
+
+    const showFact = () => {
+      const randomIndex = Math.floor(Math.random() * facts.length);
+      document.getElementById("fact-text").textContent = facts[randomIndex];
+      document.getElementById("fact-box").style.display = "block";
+    }
+
+
+    const toggleFaq = (btn) => {
+      const item = btn.parentElement;
+      const isOpen = item.classList.contains("open");
+
+      document.querySelectorAll(".faq-item").forEach(i => {
+        i.classList.remove("open");
+      });
+
+      if (!isOpen) {
+        item.classList.add("open");
+      }
+    }
+
+
+  
+
+    const getComments = () => {
+      return JSON.parse(localStorage.getItem("gameverse_comments") || "[]");
+    }
+
+    const saveComments = (list) => {
+      localStorage.setItem("gameverse_comments", JSON.stringify(list));
+    }
+
+    let commentTemplate = Handlebars.compile(
+      document.querySelector("#comments-template").innerHTML
+    );
+
+    
+    const renderComments = () => {
+      const comments = getComments();
+
+      const commentsWithStars = comments.map(c => {
+        const r = parseInt(c.rating);
+        c.stars = "★".repeat(r) + "☆".repeat(5 - r);
+        return c;
+      });
+
+      document.getElementById("comments-list").innerHTML =
+        commentTemplate({ comments: commentsWithStars });
+    }
+
+    
+    const submitComment = () => {
+      const name    = document.getElementById("c-name").value.trim();
+      const message = document.getElementById("c-message").value.trim();
+      const game    = document.getElementById("c-game").value;
+      const rating  = document.getElementById("c-rating").value;
+      const errEl   = document.getElementById("form-error");
+
+      if (!name)    { errEl.textContent = "Please enter your name.";  return; }
+      if (!message) { errEl.textContent = "Please write a comment.";  return; }
+      errEl.textContent = "";
+
+     
+      const newComment = {
+        name:    name,
+        message: message,
+        game:    game,
+        rating:  rating,
+        date:    new Date().toLocaleDateString("en-IE", {
+                   day: "numeric", month: "short", year: "numeric"
+                 })
+      };
+
+     
+      const comments = getComments();
+      comments.unshift(newComment);
+      saveComments(comments);
+      renderComments();
+
+      
+      document.getElementById("c-name").value    = "";
+      document.getElementById("c-message").value = "";
+      document.getElementById("c-game").value    = "";
+      document.getElementById("c-rating").value  = "5";
+    }
+
+    
+    renderComments();
+
+  </script>
+
+</body>
+</html>

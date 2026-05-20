@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>GameVerse - Games</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+  <style>
+
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f4f4;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+
+   
+    nav {
+      text-align: center;
+      background-color: #ffe6f2;
+      padding: 10px 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px black;
+      margin-bottom: 20px;
+    }
+
+    nav ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav li {
+      display: inline-block;
+      margin: 0 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      background-color: #ffffff;
+      color: #555;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #ffd6e7;
+      color: #a44b7a;
+    }
+
+    
+    #container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      font-family: Arial, sans-serif;
+    }
+
+   
+    form {
+      border: 2px solid #00aacc;
+      border-radius: 8px;
+      padding: 20px 30px;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+      background: white;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    form input {
+      padding: 0.5rem 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      flex: 1;
+    }
+
+    form button {
+      padding: 0.5rem 1.2rem;
+      background: #00aacc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+
+    form button:hover { background: #0088aa; }
+
+    .reset-btn { background: #db2828 !important; }
+    .reset-btn:hover { background: #c82020 !important; }
+
+   
+    #stats {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+ 
+    .ui.centered.link.cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: center;
+    }
+
+
+    .card {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      overflow: hidden;
+      width: 300px;
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      margin: 0;
+    }
+
+   
+    .card .text {
+      padding: 0 20px 15px;
+    }
+
+    .card h3 {
+      margin-top: 0.8rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+   
+    .card p:nth-of-type(1) {
+      padding-bottom: 1em;
+      border-bottom: solid lightgray 1px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+   
+    .card p:nth-of-type(2) {
+      color: gray;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+
+    .card button {
+      margin-top: 0.8rem;
+      padding: 0.4rem 0.9rem;
+      background: #db2828;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .card button:hover { background: #c82020; }
+
+  </style>
+</head>
+
+<body>
+
+  
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <div id="container">
+
+    <h1> A Game Collection</h1>
+
+    
+    <form>
+      <div class="form-row">
+        <label for="genre">Filter by Genre</label>
+        <input type="text" name="genre" id="genre" autofocus placeholder="e.g. RPG">
+        
+      </div>
+      <button type="submit">Search</button>
+      <button type="button" onclick="sortGames('asc')">Top Rating </button>
+      <button type="button" onclick="sortGames('desc')">Low Rating </button>
+      <button type="button" class="reset-btn" onclick="resetGames()">Reset</button>
+    </form>
+
+    <div id="stats"></div>
+    <div id="cards"></div>
+  </div>
+  <script id="games-template" type="text/x-handlebars-template">
+<div class="ui centered link cards">
+      {{#each this}}
+        <div class="card">
+          <img src="{{image}}" alt="{{title}}" />
+          <div class="text">
+            <h3>{{title}}</h3>
+            <p>
+              <i>{{genre}}</i>
+              released in
+              <b>{{year}}</b>
+              | {{hours}} hrs playtime
+            </p>
+            <p>
+              <i class="fa fa-star"></i> {{rating}} / 10 — {{description}}
+            </p>
+            <button onclick="deleteGame('{{title}}')">
+              Delete
+            </button>
+          </div>
+        </div>
+      {{/each}}
+    </div>
+
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/handlebars.js/4.7.8/handlebars.min.js"></script>
+ <script>
+
+    let games = [
+      {
+        title: "GTA V",
+        genre: "Open World",
+        year: 2013,
+        rating: 9.7,
+        hours: 31,
+        description: "Explore the massive open world of Los Santos.",
+        image: "Images/GTAV.jpeg"
+      },
+      {
+        title: "Minecraft",
+        genre: "Sandbox",
+        year: 2011,
+        rating: 9.5,
+        hours: 100,
+        description: "Build and survive in this limitless sandbox world.",
+        image: "Images/Minecraft.jpeg"
+      },
+      {
+        title: "Fortnite",
+        genre: "Battle Royale",
+        year: 2017,
+        rating: 8.9,
+        hours: 40,
+        description: "Fast-paced battle royale against players worldwide.",
+        image: "Images/Fortnite.jpeg"
+      },
+      {
+        title: "FIFA 24",
+        genre: "Sports",
+        year: 2023,
+        rating: 8.7,
+        hours: 60,
+        description: "Play with the world's best football teams.",
+        image: "Images/FC24.jpeg"
+      },
+      {
+        title: "Elden Ring",
+        genre: "RPG",
+        year: 2022,
+        rating: 9.6,
+        hours: 80,
+        description: "Dark fantasy RPG with epic battles.",
+        image: "Images/Eldern Ring.jpeg"
+      },
+      {
+        title: "Valorant",
+        genre: "Shooter",
+        year: 2020,
+        rating: 8.8,
+        hours: 200,
+        description: "Team-based tactical shooter.",
+        image: "Images/Valorant.jpeg"
+      },
+      {
+        title: "Red Dead Redemption 2",
+        genre: "Open World",
+        year: 2018,
+        rating: 9.8,
+        hours: 60,
+        description: "Epic western adventure.",
+        image: "Images/Red Death Reddmption.jpeg"
+      },
+      {
+        title: "Zelda: Tears of the Kingdom",
+        genre: "Adventure",
+        year: 2023,
+        rating: 9.9,
+        hours: 50,
+        description: "Explore the skies of Hyrule.",
+        image: "Images/Zelda TOT.jpeg"
+      }
+    ];
+
+    let template = Handlebars.compile(
+      document.querySelector("#games-template").innerHTML,
+    );
+
+    const renderTemplate = (data, targetSelector) => {
+      const output = template(data);
+      const target = document.querySelector(targetSelector);
+      return target.innerHTML = output;
+    }
+    const showStats = () => {
+      let total = 0;
+      games.forEach(g => {
+        total += g.rating;
+      });
+      let avg = (total / games.length).toFixed(1);
+      document.getElementById("stats").innerHTML =
+        "Total Games: <b>" + games.length + "</b>" +
+        " &nbsp;|&nbsp; Average Rating: <b>★ " + avg + "</b>";
+    }
+    const form = document.querySelector('form');
+    const textInput = form.elements.genre;
+
+    form.addEventListener('submit', (evt) => {
+      evt.preventDefault();
+      let searchString = textInput.value;
+      let filtered = games.filter(game =>
+        game.genre.toLowerCase() === searchString.toLowerCase()
+      );
+      renderTemplate(filtered, '#cards');
+    });
+    const sortGames = (direction) => {
+      let sorted = [...games].sort((a, b) => {
+        if (direction === 'asc') {
+          return a.rating - b.rating;
+        } else {
+          return b.rating - a.rating;
+        }
+      });
+      renderTemplate(sorted, '#cards');
+    }
+
+    const deleteGame = (title) => {
+      games = games.filter(game =>
+        game.title !== title
+      );
+      renderTemplate(games, '#cards');
+      showStats();
+    }
+
+    const resetGames = () => {
+      textInput.value = "";
+      renderTemplate(games, '#cards');
+    }
+
+    textInput.addEventListener('input', () => {
+      localStorage.setItem('lastSearch', textInput.value);
+    });
+
+    const savedSearch = localStorage.getItem('lastSearch');
+    if (savedSearch) {
+      textInput.value = savedSearch;
+    }
+
+    renderTemplate(games, '#cards');
+    showStats();
+
+  </script>
+  </body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameVerse Home</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f4f4f4;
+      font-family: Arial, sans-serif;
+      padding: 30px;
+    }
+
+    
+    nav {
+      text-align: center;
+      background-color: #ffe6f2;
+      padding: 10px 0;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px black;
+      margin-bottom: 20px;
+    }
+
+    nav ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    nav li {
+      display: inline-block;
+      margin: 0 10px;
+    }
+
+    nav a {
+      text-decoration: none;
+      background-color: #ffffff;
+      color: #555;
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      background-color: #ffd6e7;
+      color: #a44b7a;
+    }
+
+  
+    h1 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+    }
+
+ 
+    #greeting {
+      text-align: center;
+      color: #555;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .slideshow-section {
+      background: white;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .slideshow-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+  
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      width: calc(3 * 200px + 1 * 30px);
+      margin: auto;
+      padding: 1em 0;
+    }
+
+    .slides {
+      display: flex;
+      gap: 30px;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .slides img {
+      flex: 0 0 200px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+ 
+    .carousel button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.9);
+      color: black;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .carousel button:hover {
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+   
+   
+
+    .featured-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+      color: #333;
+    }
+
+    .section-sub {
+      color: #aaa;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .feat-card {
+      height: 200px;
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+
+    .feat-back {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1rem;
+      transition: opacity 0.4s;
+      opacity: 0;
+      border-radius: 6px;
+      color: white;
+    }
+
+    .feat-card:hover .feat-front { opacity: 0; }
+    .feat-card:hover .feat-back  { opacity: 1; }
+
+   
+    .p1 { background-image: url("Images/GTAV.jpeg"); }
+    .p2 { background-image: url("Images/Minecraft.jpeg"); }
+    .p3 { background-image: url("Images/Fortnite.jpeg"); }
+    .p4 { background-image: url("Images/Eldern Ring.jpeg"); }
+
+  
+
+    .trivia-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+      color: #333;
+    }
+
+   
+
+    .trivia-btn {
+      padding: 0.5rem 1.2rem;
+      background: #00aacc;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    
+  
+
+    .trivia-fact {
+      background: #f0f8ff;
+      padding: 0.8rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 0.6rem;
+      color: #333;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    
+
+
+
+  </style>
+</head>
+
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="games.html">Games</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+  </nav>
+
+  
+  <h1>Welcome to GameVerse</h1>
+  <p id="greeting">Loading greeting...</p>
+  <div class="slideshow-section">
+    <h2>Game Slideshow</h2>
+
+    <div class="carousel">
+
+      <div class="slides">
+        <img src="Images/GTAV.jpeg" alt="GTA V">
+        <img src="Images/Minecraft.jpeg" alt="Minecraft">
+        <img src="Images/Fortnite.jpeg" alt="Fortnite">
+        <img src="Images/Eldern Ring.jpeg" alt="Elden Ring">
+        <img src="Images/FC24.jpeg" alt="FIFA 24">
+        <img src="Images/Valorant.jpeg" alt="Valorant">
+      </div>
+
+      <button class="prev">‹</button>
+      <button class="next">›</button>
+
+    </div>
+  </div>
+  <div class="featured-section">
+    <h2>Featured Games</h2>
+
+    <div class="featured-grid">
+
+      <div class="feat-card p1">
+        <div class="feat-front">GTA V</div>
+        
+        <div class="feat-back">
+          <div class="back-title">GTA V</div>
+          
+        </div>
+      </div>
+
+      <div class="feat-card p2">
+        <div class="feat-front">Minecraft</div>
+        <div class="feat-back">
+          <div class="back-title">Minecraft</div>
+       
+        </div>
+      </div>
+
+      <div class="feat-card p3">
+        <div class="feat-front">Fortnite</div>
+        <div class="feat-back">
+          <div class="back-title">Fortnite</div>
+        </div>
+      </div>
+
+      <div class="feat-card p4">
+        <div class="feat-front">Elden Ring</div>
+        <div class="feat-back">
+          <div class="back-title">Elden Ring</div>
+          
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="trivia-section">
+    <h2>Gaming Facts</h2>
+    <p>Click the button to reveal some fun gaming facts.</p>
+    <button class="trivia-btn" onclick="toggleTrivia()">Show The Facts</button>
+
+    <div id="trivia-box">
+      <div class="trivia-fact"><strong>Minecraft</strong> is the best-selling game ever with over 238 million copies sold.</div>
+      <div class="trivia-fact"><strong>GTA V</strong> made over $1 billion in just its first three days of release.</div>
+      <div class="trivia-fact"><strong>Fortnite</strong> once hosted a live concert inside the game watched by 12 million players.</div>
+      <div class="trivia-fact"><strong>Red Dead Redemption 2</strong> took over 8 years and 2,000 developers to make.</div>
+    </div>
+  </div>
+
+  
+
+
+  <script>
+    function showGreeting() {
+      const hour = new Date().getHours();
+      let message;
+
+      if (hour < 12) {
+        message = "Good morning! Start your day by playing a new game.";
+      } else if (hour < 18) {
+        message = "Good afternoon! Ready to play your favourite game.";
+      } else {
+        message = "Good evening! Time to sit and relax, and play a great game.";
+      }
+
+      document.getElementById("greeting").textContent = message;
+    }
+
+    showGreeting();
+
+    const prev = document.querySelector('.prev');
+    const next = document.querySelector('.next');
+    const slides = document.querySelector(".slides");
+    const images = document.querySelectorAll(".slides img");
+
+    let index = 0;
+    const total = images.length;
+    const visibleCount = 3;
+
+    const updateSlide = () => {
+      const imageWidth = images[0].clientWidth;
+      const gap = parseInt(getComputedStyle(slides).gap) || 0;
+      const moveAmount = index * (imageWidth + gap);
+      slides.style.transform = `translateX(-${moveAmount}px)`;
+    };
+
+    next.addEventListener('click', () => {
+      index < total - visibleCount ? index += visibleCount : index = 0;
+      updateSlide();
+    });
+
+    prev.addEventListener('click', () => {
+      index > 0 ? index -= visibleCount : index = total - visibleCount;
+      updateSlide();
+    });
+
+
+    function toggleTrivia() {
+      const box = document.getElementById("trivia-box");
+      const btn = document.querySelector(".trivia-btn");
+
+      if (box.style.display === "none" || box.style.display === "") {
+        box.style.display = "block";
+        btn.textContent = "Hide The Facts";
+      } else {
+        box.style.display = "none";
+        btn.textContent = "Show The Facts";
+      }
+    }
+
+  </script>
+
+</body>
+</html>
